@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movix IPTV — Add Playlist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="brand">
+        <span class="badge">ROKU TV</span>
+        <h1>Movix IPTV</h1>
+        <p class="subtitle">Send your M3U playlist directly to your TV in seconds.</p>
+      </div>
+
+      <form id="playlistForm" novalidate>
+        <div class="field">
+          <label for="mac">Device MAC Address</label>
+          <input
+            id="mac"
+            name="mac"
+            type="text"
+            placeholder="AA:BB:CC:DD:EE:FF"
+            autocomplete="off"
+            required
+          />
+          <small id="macHint" class="hint">Preloaded automatically when you scan the QR code.</small>
+        </div>
+
+        <div class="field">
+          <label for="key">Device Key</label>
+          <input
+            id="key"
+            name="key"
+            type="text"
+            inputmode="numeric"
+            placeholder="6-digit code from your TV"
+            maxlength="10"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="name">Playlist Name <span class="optional">(optional)</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="My IPTV Playlist"
+            maxlength="80"
+          />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="url">M3U / M3U8 Link</label>
+            <button type="button" id="pasteBtn" class="ghost-btn">Paste</button>
+          </div>
+          <textarea
+            id="url"
+            name="url"
+            rows="3"
+            placeholder="https://example.com/playlist.m3u8"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="primary-btn">
+          Add Playlist
+        </button>
+
+        <div id="status" class="status" hidden></div>
+      </form>
+    </section>
+
+    <p class="footer">
+      Keep the Movix app open on your Hisense Roku TV. Your playlist will load automatically within a few seconds.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
